@@ -1,0 +1,68 @@
+# Headcount (event RSVPs by text) with its own https, for a server that has nothing else on ports 80 and 443.
+# Save it as compose.yml beside a .env file with DOMAIN, APP_SECRET and DB_PASSWORD, then: docker compose up -d
+# The guide: https://github.com/somecorp-dev/honkio-event-rsvps#with-docker
+# You run this copy yourself. HonkIO doesn't host, run, monitor or update it.
+name: event-rsvps
+services:
+  app:
+    image: honkio/event-rsvps:1
+    environment:
+      DATABASE_URL: postgres://rsvps:${DB_PASSWORD}@db:5432/rsvps
+      APP_SECRET: ${APP_SECRET:?Make the .env file first, as the guide says}
+    depends_on:
+      db: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/admin', { redirect: 'manual' }).then((r) => process.exit(r.status < 500 ? 0 : 1), () => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 60s
+      start_interval: 2s
+    # It can't change its own files, gain rights, or fill the disk with its log.
+    read_only: true
+    tmpfs: [/tmp, /app/.next/cache:uid=1000]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    logging: &logging { driver: json-file, options: { max-size: 10m, max-file: "3" } }
+    networks: [web, data]
+    restart: unless-stopped
+  # Your events and guests. Only the app can reach it: no port is open.
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: rsvps
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Make the .env file first, as the guide says}
+      POSTGRES_DB: rsvps
+    volumes: [data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U rsvps -d rsvps"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    logging: *logging
+    networks: [data]
+    restart: unless-stopped
+  # Gets the https certificate for your domain by itself, and renews it.
+  caddy:
+    image: caddy:2-alpine
+    ports: ["80:80", "443:443", "443:443/udp"]
+    configs:
+      - { source: caddy, target: /etc/caddy/Caddyfile }
+    volumes: [certificates:/data]
+    depends_on: [app]
+    logging: *logging
+    networks: [web]
+    restart: unless-stopped
+networks:
+  web:
+  # No way in or out of it but through the app.
+  data: { internal: true }
+configs:
+  caddy:
+    content: |
+      ${DOMAIN:?Put your domain in the .env file, as the guide says} {
+      	encode
+      	reverse_proxy app:3000
+      }
+volumes:
+  data:
+  certificates:

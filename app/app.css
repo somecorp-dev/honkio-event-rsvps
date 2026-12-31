@@ -1,0 +1,14 @@
+/* What the kit's own styles (kit.css) have no part for: the headcount and the public sign-up page. */
+.rsvp-count { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.75rem 1.5rem; }
+.rsvp-count dt { font-size: 0.9375rem; color: var(--kit-soft); }
+.rsvp-count > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.rsvp-count dd { font-size: 1.75rem; line-height: 1.2; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* The public sign-up page. */
+.rsvp-language { text-align: right; }
+.rsvp-language a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.rsvp-about { display: grid; gap: 0.5rem; margin-top: 1rem; max-width: 38rem; }
+.rsvp-about dt { font-size: 0.9375rem; color: var(--kit-soft); }
+/* A sentence to agree to takes several lines. */
+.kit-check.rsvp-agree { align-items: flex-start; padding-block: 0.375rem; }
+.kit-check.rsvp-agree input { flex: none; margin-top: 0.1875rem; }

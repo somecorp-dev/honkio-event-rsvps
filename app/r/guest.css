@@ -1,0 +1,15 @@
+/* A guest's own page: one column, and answers as large as a thumb. */
+.guest-lang { margin: -0.75rem 0 0.5rem; text-align: right; }
+.guest-lang a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.guest-hello { font-size: 1.1875rem; }
+.kit h1 + .kit-notice { margin-top: 1rem; }
+.guest-facts { display: grid; gap: 0.75rem; max-width: 38rem; margin-top: 1.25rem; font-size: 1.1875rem; }
+.guest-facts dt { font-size: 0.9375rem; color: var(--kit-soft); }
+.guest-about { max-width: 38rem; margin-top: 1.25rem; white-space: pre-line; }
+.guest-answer { font-size: 1.375rem; line-height: 1.3; font-weight: 600; }
+.guest-form { display: grid; gap: 0.875rem; max-width: 26rem; }
+.guest-answer + .guest-form { margin-top: 1.5rem; }
+.guest-form .kit-button { min-height: 3.5rem; font-size: 1.1875rem; }
+.guest-answer + .kit-help { margin-top: 0.5rem; }
+.kit .guest-form select { min-height: 3.5rem; font-size: 1.1875rem; }
+.guest-who { margin-top: 2.5rem; }

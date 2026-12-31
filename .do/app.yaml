@@ -1,0 +1,34 @@
+# DigitalOcean App Platform, in Toronto. The steps are in ../README.md, and have not been tried on a real account yet.
+# First create a PostgreSQL 17 database cluster named event-rsvps-db in the Toronto data centre (TOR1).
+name: event-rsvps
+region: tor
+services:
+  - name: web
+    # The official image. A new version is not put on by itself: see "Update" in the README.
+    image:
+      registry_type: DOCKER_HUB
+      registry: honkio
+      repository: event-rsvps
+      tag: "1"
+    http_port: 3000
+    # One copy that stays on, so it sends waiting texts by itself. No timer is needed.
+    instance_count: 1
+    instance_size_slug: apps-s-1vcpu-0.5gb
+    envs:
+      - key: DATABASE_URL
+        scope: RUN_TIME
+        value: ${db.DATABASE_URL}
+      - key: DATABASE_CA_CERT
+        scope: RUN_TIME
+        value: ${db.CA_CERT}
+      # The header in which DigitalOcean gives the visitor's address: X-Forwarded-For holds its own there.
+      - key: VISITOR_HEADER
+        scope: RUN_TIME
+        value: do-connecting-ip
+      # APP_SECRET is not here, so that it is never in a file: add it in the control panel, encrypted.
+databases:
+  - name: db
+    engine: PG
+    version: "17"
+    production: true
+    cluster_name: event-rsvps-db
