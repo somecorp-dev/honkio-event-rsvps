@@ -4,9 +4,7 @@ Invite guests by text, see who is coming and how many, and answer each of them. 
 
 It is for people who run events for guests they know: open houses, client evenings, member meetings, staff and school events, weddings.
 
-**Not ready for real guests yet.**
-- The official image is not published yet. Until it is, the Docker and DigitalOcean steps below don't work.
-- Connecting an app to a HonkIO account is not switched on yet on honkio.ca. Until it is, the app starts and shows its setup page, but cannot connect.
+**Not ready for real guests yet.** Connecting an app to a HonkIO account is not switched on yet on honkio.ca. Until it is, the app starts and shows its setup page, but cannot connect.
 
 ## What it does
 
