@@ -1,6 +1,6 @@
 {
   "name": "honkio-event-rsvps",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Invite guests by text, see who is coming, and answer each of them. For your own hosting, with HonkIO.",
   "license": "MIT",
