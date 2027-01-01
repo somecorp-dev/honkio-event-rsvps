@@ -4,7 +4,11 @@ Invite guests by text, see who is coming and how many, and answer each of them. 
 
 It is for people who run events for guests they know: open houses, client evenings, member meetings, staff and school events, weddings.
 
-**Not ready for real guests yet.** Connecting an app to a HonkIO account is not switched on yet on honkio.ca. Until it is, the app starts and shows its setup page, but cannot connect.
+![An event’s page: how many people are coming, who can’t, and who has not answered yet](https://honkio.ca/flock/event-rsvps/event-computer-en.webp)
+
+![The guest list, with each guest’s answer and how many people they bring](https://honkio.ca/flock/event-rsvps/guests-computer-en.webp)
+
+The people, organizations and numbers in the pictures are made up. [See more pictures, a short clip and what it costs](https://honkio.ca/flock/event-rsvps), or [read about it in French](https://honkio.ca/fr/flock/event-rsvps).
 
 ## What it does
 
