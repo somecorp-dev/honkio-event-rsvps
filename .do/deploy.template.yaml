@@ -1,0 +1,34 @@
+# What the "Deploy to DigitalOcean" button creates: the app, built from this repository, and a development database, both in Toronto.
+# The button can't create a managed database: see the README for switching to one. app.yaml, beside this file, starts with one.
+spec:
+  name: event-rsvps
+  region: tor
+  services:
+    - name: web
+      git:
+        repo_clone_url: https://github.com/somecorp-dev/honkio-event-rsvps.git
+        branch: main
+      dockerfile_path: Dockerfile
+      http_port: 3000
+      # One copy that stays on, so it sends waiting texts by itself. No timer is needed.
+      instance_count: 1
+      instance_size_slug: apps-s-1vcpu-0.5gb
+      envs:
+        - key: DATABASE_URL
+          scope: RUN_TIME
+          value: ${db.DATABASE_URL}
+        - key: DATABASE_CA_CERT
+          scope: RUN_TIME
+          value: ${db.CA_CERT}
+        # The header in which DigitalOcean gives the visitor's address: X-Forwarded-For holds its own there.
+        - key: VISITOR_HEADER
+          scope: RUN_TIME
+          value: do-connecting-ip
+        # Without a value, so DigitalOcean asks for it: at least 32 random characters.
+        - key: APP_SECRET
+          scope: RUN_TIME
+          type: SECRET
+  databases:
+    - name: db
+      engine: PG
+      version: "17"

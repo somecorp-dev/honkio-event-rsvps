@@ -23,12 +23,12 @@ const plain = (text: string, most: number): string => {
 function draw(organization: string, title: string, when: string, act: string): Promise<ArrayBuffer> {
   return new ImageResponse(
     <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: 72, backgroundColor: '#f4f5f7', color: '#17242b' }}>
-      <div style={{ display: 'flex', fontSize: 36, color: '#1f4e5f' }}>{organization}</div>
+      <div style={{ display: 'flex', fontSize: 36, color: '#c80d0d' }}>{organization}</div>
       <div style={{ display: 'flex', flexDirection: 'column' }}>
         <div style={{ display: 'flex', fontSize: title.length > 40 ? 60 : 84, lineHeight: 1.1 }}>{title}</div>
         <div style={{ display: 'flex', fontSize: 36, marginTop: 28, color: '#45555d' }}>{when}</div>
       </div>
-      <div style={{ display: 'flex' }}><div style={{ display: 'flex', fontSize: 34, padding: '18px 36px', borderRadius: 14, backgroundColor: '#1f4e5f', color: '#ffffff' }}>{act}</div></div>
+      <div style={{ display: 'flex' }}><div style={{ display: 'flex', fontSize: 34, padding: '18px 36px', borderRadius: 14, backgroundColor: '#c80d0d', color: '#ffffff' }}>{act}</div></div>
     </div>, SIZE).arrayBuffer();
 }
 

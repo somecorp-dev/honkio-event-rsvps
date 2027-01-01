@@ -6,7 +6,7 @@ import { kit } from '../lib/kit';
 import './app.css';
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: kit.app.name[langOf({ headers: await headers() })] };
+  return { title: kit.app.name[langOf({ headers: await headers() })], icons: await kit.branding.icons() };
 }
 
 export default async function Layout({ children }: { children: ReactNode }) {

@@ -112,6 +112,18 @@ docker build -t honkio/event-rsvps:1 .
 
 **These steps are not tried on a real account yet.** They follow DigitalOcean's documentation. DigitalOcean charges you for the app and for the database: see its price list.
 
+### With the button
+
+[Deploy to DigitalOcean](https://cloud.digitalocean.com/apps/new?repo=https://github.com/somecorp-dev/honkio-event-rsvps/tree/main)
+
+1. Press it and sign in. DigitalOcean shows the app and a small database, both in Toronto.
+2. Give `APP_SECRET` a value: at least 32 random characters, such as what `openssl rand -hex 32` prints. Keep a copy. Then create the app.
+3. Open the app at the `https://` address DigitalOcean shows, set it up with the secret and connect it.
+
+That database is DigitalOcean's development kind, for trying things out. Before you count on the app, open the database in the app's settings and upgrade it to a managed one: what is in it comes along.
+
+### With a managed database from the start
+
 1. In DigitalOcean, open **Databases** and create a **PostgreSQL 17** cluster named `event-rsvps-db` in the **Toronto (TOR1)** data centre.
 2. Install DigitalOcean's command line tool, [`doctl`](https://docs.digitalocean.com/reference/doctl/how-to/install/), and sign it in with `doctl auth init`. Then get the file [`.do/app.yaml`](.do/app.yaml) and create the app:
    ```sh
@@ -122,7 +134,7 @@ docker build -t honkio/event-rsvps:1 .
 4. In the database cluster's network settings, add the app as a trusted source, so that nothing else can reach the database.
 5. Open the app at the `https://` address DigitalOcean shows, set it up with the secret and connect it. If you want your own web name, add it in DigitalOcean **before** this step.
 
-**To update:** press **Deploy** in the app's control panel, once a month and when the app's Status page says so. DigitalOcean then gets the newest image. It doesn't do so by itself.
+**To update:** press **Deploy** in the app's control panel, once a month and when the app's Status page says so. DigitalOcean then gets the newest version. It doesn't do so by itself.
 
 With the database in Toronto, your guest list is stored in Canada.
 
@@ -132,10 +144,10 @@ With the database in Toronto, your guest list is stored in Canada.
 
 You need:
 - a Vercel **Pro** plan. The app needs a timer that runs every minute, and on the free Hobby plan the deployment is refused.
-- a Postgres database that takes connections from outside, in or near Montréal. The database is where your guest list is kept.
+- a Postgres database, in or near Montréal. The button below lets you create one, and it is where your guest list is kept. Supabase has a region in Canada; Neon has none.
 
-1. Put a copy of [the app's repository](https://github.com/somecorp-dev/honkio-event-rsvps) in your GitHub account, and import it in Vercel.
-2. Add two environment variables: `DATABASE_URL` (your database's address) and `APP_SECRET` (from `openssl rand -hex 32`; keep a copy). If your database host gives a CA certificate, add its text as `DATABASE_CA_CERT`. For a small database, end the address with `?sslmode=require&max=2`, or `&max=2` if it already has a `?`.
+1. Press [Deploy to Vercel](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fsomecorp-dev%2Fhonkio-event-rsvps&project-name=honkio-event-rsvps&repository-name=honkio-event-rsvps&env=APP_SECRET&envDescription=At%20least%2032%20random%20characters.%20Keep%20a%20copy.&envLink=https%3A%2F%2Fgithub.com%2Fsomecorp-dev%2Fhonkio-event-rsvps%23on-vercel-in-montr%C3%A9al&products=%5B%7B%22type%22%3A%22integration%22%2C%22group%22%3A%22postgres%22%7D%5D). It puts a copy of the app in your GitHub account and lets you create a database. Or copy [the app's repository](https://github.com/somecorp-dev/honkio-event-rsvps) yourself and import it in Vercel.
+2. Give `APP_SECRET` a value (from `openssl rand -hex 32`; keep a copy). A database you create with the button sets its own address. For one of your own, add that address as `DATABASE_URL`. If your database host gives a CA certificate, add its text as `DATABASE_CA_CERT`. For a small database, end the address with `?sslmode=require&max=2`, or `&max=2` if it already has a `?`.
 3. Deploy. The file `vercel.json` has the rest: the app runs in Montréal (`yul1`), and a timer opens `/honkio/wake` every minute, because on Vercel the app sleeps between visits.
 4. Open the app at its address, set it up with the app secret and connect it.
 5. The timer needs a key. The Status page will soon say that nothing has woken the app, and shows the wake address. Copy what follows `key=`, save it in Vercel as `CRON_SECRET`, and deploy again. Never put this key in `vercel.json`: that file is in the repository.
@@ -149,7 +161,7 @@ These are set where the app runs (the `.env` file, or the host's environment var
 | Setting | What it is |
 | --- | --- |
 | `APP_SECRET` | Needed. At least 32 random characters. |
-| `DATABASE_URL` | Needed. The address of a Postgres database for this app alone. The Docker setups bring their own. |
+| `DATABASE_URL` | Needed. The address of a Postgres database for this app alone. The Docker setups bring their own. `POSTGRES_URL` is used when this one is not set. |
 | `DATABASE_CA_CERT` | Only if your database host gives a CA certificate: its text. |
 | `VISITOR_HEADER` | The header in which the proxy in front of the app gives a visitor's address. It is how the sign-up page and personal links limit one visitor. DigitalOcean: `do-connecting-ip` (already in `.do/app.yaml`). Vercel: leave it out. Behind a second proxy such as Cloudflare: `CF-Connecting-IP`, and let requests in only through it. |
 | `CRON_SECRET` | Only on Vercel: the key of the wake address. |

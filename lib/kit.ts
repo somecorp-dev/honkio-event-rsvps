@@ -3,6 +3,7 @@ import pkg from '../package.json';
 import { catchUp } from './changes';
 import { eraseAll } from './db';
 import { hear } from './hear';
+import { icon } from './icon';
 import { MESSAGES } from './messages';
 import { clearSignups } from './signup';
 
@@ -11,6 +12,7 @@ export const kit = createKit({
   id: 'event-rsvps',
   name: { en: 'Headcount', fr: 'Présences' },
   version: pkg.version,
+  icon,
   messages: MESSAGES,
   onErase: eraseAll,
   onWake: clearSignups,
