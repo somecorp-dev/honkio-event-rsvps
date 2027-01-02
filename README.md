@@ -117,7 +117,7 @@ DigitalOcean charges you for the app and for the database: see its price list.
 [Deploy to DigitalOcean](https://cloud.digitalocean.com/apps/new?repo=https://github.com/somecorp-dev/honkio-event-rsvps/tree/main)
 
 1. Press it and sign in. DigitalOcean shows the app and a small database, both in Toronto.
-2. Give `APP_SECRET` a value: at least 32 random characters, such as what `openssl rand -hex 32` prints. Keep a copy. Then create the app.
+2. Under **Environment variables**, press **Edit** and give `APP_SECRET` a value: at least 32 random characters, such as what `openssl rand -hex 32` prints. Keep a copy. It shows as "Encrypted" even while it is empty. Then press **Create App**.
 3. Open the app at the `https://` address DigitalOcean shows, set it up with the secret and connect it.
 
 That database is DigitalOcean's development kind, for trying things out. Before you count on the app, open the database in the app's settings and upgrade it to a managed one: what is in it comes along.
