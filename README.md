@@ -110,7 +110,7 @@ docker build -t honkio/event-rsvps:1 .
 
 ## On DigitalOcean in Toronto
 
-**These steps are not tried on a real account yet.** They follow DigitalOcean's documentation. DigitalOcean charges you for the app and for the database: see its price list.
+DigitalOcean charges you for the app and for the database: see its price list.
 
 ### With the button
 
@@ -139,8 +139,6 @@ That database is DigitalOcean's development kind, for trying things out. Before 
 With the database in Toronto, your guest list is stored in Canada.
 
 ## On Vercel in Montréal
-
-**These steps are not tried on a real account yet.** They follow Vercel's documentation.
 
 You need:
 - a Vercel **Pro** plan. The app needs a timer that runs every minute, and on the free Hobby plan the deployment is refused.

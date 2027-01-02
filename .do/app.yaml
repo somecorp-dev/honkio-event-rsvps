@@ -1,4 +1,4 @@
-# DigitalOcean App Platform, in Toronto. The steps are in ../README.md, and have not been tried on a real account yet.
+# DigitalOcean App Platform, in Toronto. The steps are in ../README.md.
 # First create a PostgreSQL 17 database cluster named event-rsvps-db in the Toronto data centre (TOR1).
 name: event-rsvps
 region: tor
